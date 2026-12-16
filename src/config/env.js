@@ -86,8 +86,8 @@ export const config = {
 
   contact: {
     whatsapp: val('VITE_WHATSAPP_NUMBER', '233540753328'),
-    supportEmail: val('VITE_SUPPORT_EMAIL', 'support@sci-fidata.com'),
-    privacyEmail: 'privacy@sci-fidata.com',
+    supportEmail: val('VITE_SUPPORT_EMAIL', 'support@scifidata.store'),
+    privacyEmail: 'privacy@scifidata.store',
   },
 };
 
