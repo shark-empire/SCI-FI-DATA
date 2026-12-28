@@ -66,11 +66,11 @@ export const config = {
   hooks: {
     ownerLookup: val(
       'VITE_OWNER_LOOKUP_URL',
-      'https://cloud.activepieces.com/api/v1/webhooks/52c9FefTQeztOkvcgzPwP/sync',
+      'https://cloud.activepieces.com/api/v1/webhooks/WLNh7E1Mchy9QiH55WuFA/sync',
     ),
     orderLookup: val(
-      'VITE_ORDER_LOOKUP_URL',
-      'https://cloud.activepieces.com/api/v1/webhooks/ndWxkw35jrCn2zSlUU4NB/sync',
+      'VITE_ORDER_LOOKUP_URL', 
+      'https://cloud.activepieces.com/api/v1/webhooks/XY1FTPVrRG1pm1W6907XR/sync',
     ),
     // Still a placeholder in the source project: wallet payment stays hidden until this is set.
     walletPurchase: val(
