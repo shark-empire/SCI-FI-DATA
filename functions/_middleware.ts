@@ -93,9 +93,18 @@ export async function onRequest(
     context
     .env.MAINTENANCE_MODE?.trim().toLowerCase() === "true";
 
-  if (!enabled) {
-    return context.next();
-  }
+if (!enabled) {
+  const response = await context.next();
+
+  const headers = new Headers(response.headers);
+  headers.set("X-Maintenance-Middleware", "reached");
+
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
 
   const headers = new Headers({
     "Content-Type": "text/html; charset=UTF-8",
