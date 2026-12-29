@@ -40,13 +40,11 @@ export default function DataSuccess() {
       try {
         let found = null;
         if (ref) {
-          const rows = await dataApi.select(
-            'transactions',
-            `?select=phone,bundle_id,network,amount,created_at&paystack_ref=eq.${encodeURIComponent(ref)}&limit=1`,
-          );
+          // Asks for this one payment only. The browser has no right to read the transactions table itself.
+          const rows = await dataApi.rpc('get_data_receipt', { p_ref: ref });
           if (rows?.[0]) {
             const r = rows[0];
-            found = { phone: r.phone, bundle: r.bundle_id, network: normalizeNetwork(r.network), amount: moneyFromPesewas(r.amount), status: 'Paid' };
+            found = { phone: r.phone, bundle: r.bundle_size || r.bundle_id, network: normalizeNetwork(r.network), amount: moneyFromPesewas(r.amount), status: 'Paid' };
           }
         } else {
           const rows = await authed((t) =>
